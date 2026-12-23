@@ -419,24 +419,30 @@ def render_html(quote: dict, audit: dict, compare: dict | None = None, title: st
     lead = lead_model(audit)
     meta = quote.get("meta") or {}
     stats = quote.get("stats") or {}
+    amount = summary.get("amount_at_risk") or 0
     obvious = lead.get("obvious") or ""
-    if obvious and obvious in lead["sentence"]:
-        before, after = lead["sentence"].split(obvious, 1)
-        sentence_html = f"{esc(before)}<em>{esc(obvious)}</em>{esc(after)}"
+    obvious_words = re.sub(r"\s*\d+(?:\.\d+)?\s*元$", "", obvious).strip() or obvious
+    if lead.get("count") and "必须问清楚" in lead.get("label", ""):
+        headline = f"这份报价有 {lead['count']} 处<br>签约前必须问清楚"
     else:
-        sentence_html = esc(lead["sentence"])
+        headline = esc(lead.get("sentence") or "")
 
     asked = [item for item in findings if item.get("level") == "P0"] or findings[:3]
+    seen_raw = set()
     questions = []
-    for finding in asked:
+    for index, finding in enumerate(asked, 1):
         raws = [item.get("raw") for item in finding.get("evidence", []) if item.get("raw")]
-        raw_html = f"<p class=\"raw\">{esc(raws[0])}</p>" if raws else ""
+        if raws:
+            seen_raw.add(raws[0])
+        raw_html = f"<p class=\"raw\"><span>原文</span>{esc(raws[0])}</p>" if raws else ""
+        mark = " hot" if index == 1 and amount else ""
         questions.append(
-            "<article>"
+            f"<article class=\"{mark.strip()}\">"
+            f"<span class=\"num\">{index:02d}</span>"
+            "<div>"
             f"<h2>{esc(ask_text(finding))}</h2>"
             f"{raw_html}"
-            f"<p>{esc(finding.get('action') or '')}</p>"
-            "</article>"
+            "</div></article>"
         )
 
     rest = []
@@ -444,18 +450,21 @@ def render_html(quote: dict, audit: dict, compare: dict | None = None, title: st
         if finding in asked:
             continue
         raws = [item.get("raw") for item in finding.get("evidence", []) if item.get("raw")]
-        raw_html = f"<p class=\"raw\">{esc(raws[0])}</p>" if raws else ""
+        if raws and raws[0] in seen_raw:
+            continue
+        raw_html = f"<p class=\"raw\"><span>原文</span>{esc(raws[0])}</p>" if raws else ""
         rest.append(
-            "<article>"
-            f"<p class=\"tag\">{esc(finding.get('level') or '')}</p>"
+            "<article class=\"minor\">"
+            f"<span class=\"num\">{esc(finding.get('level') or '')}</span>"
+            "<div>"
             f"<h2>{esc(finding_name(finding))}</h2>"
             f"<p>{esc(finding.get('detail') or '')}</p>"
             f"{raw_html}"
-            "</article>"
+            "</div></article>"
         )
     rest_html = ""
     if rest:
-        rest_html = "<section><h2 class=\"sec\">其余这些写清楚就行</h2>" + "".join(rest) + "</section>"
+        rest_html = "<section class=\"later\"><h2 class=\"sec\">另外写上</h2>" + "".join(rest) + "</section>"
 
     checks = "".join(f"<li>{esc(item)}</li>" for item in checklist_items())
     compare_html = ""
@@ -464,15 +473,26 @@ def render_html(quote: dict, audit: dict, compare: dict | None = None, title: st
             f"<p><b>{esc(vendor.get('name'))}</b> {esc(money(vendor.get('total')))} 元</p>"
             for vendor in (compare.get("vendors") or [])
         )
-        compare_html = f"<section><h2 class=\"sec\">几份报价放一起</h2>{rows}<p>名称差得远的可能没对上，回原文看。这里也不报市场价。</p></section>"
+        compare_html = f"<section class=\"later\"><h2 class=\"sec\">几份放在一起</h2>{rows}</section>"
 
-    disclaimer = (audit.get("meta") or {}).get("disclaimer") or ""
-    area_bit = ""
+    bits = []
     if meta.get("area"):
-        area_bit = f"{esc(spoken_num(meta['area']))}㎡"
-    package_bit = esc(meta.get("package_type") or "")
-    city_bit = esc(meta.get("city") or "")
-    facts = " · ".join(bit for bit in (area_bit, package_bit, city_bit, esc(source_label(quote))) if bit)
+        bits.append(f"{spoken_num(meta['area'])}㎡")
+    if meta.get("package_type"):
+        bits.append(str(meta["package_type"]))
+    if meta.get("city"):
+        bits.append(str(meta["city"]))
+    bits.append(source_label(quote))
+    facts = " · ".join(bits)
+    disclaimer = (audit.get("meta") or {}).get("disclaimer") or ""
+    hero = ""
+    if amount:
+        hero = (
+            f"<p class=\"hero\"><span>{esc(spoken_num(amount))}</span><small>元</small></p>"
+            f"<p class=\"caption\">{esc(obvious_words)}。这是按当前报价能算清的差额，开口项另算。</p>"
+        )
+    elif obvious_words:
+        hero = f"<p class=\"caption\">{esc(obvious_words)}</p>"
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -482,120 +502,204 @@ def render_html(quote: dict, audit: dict, compare: dict | None = None, title: st
 <title>{esc(title)}</title>
 <style>
 :root {{
-  --bg: #f3efe6;
-  --ink: #1c1915;
-  --muted: #5e584e;
-  --line: #ddd4c6;
-  --hot: #8d2b24;
+  --ink: #111111;
+  --paper: #f6f6f4;
+  --muted: #5c5c5c;
+  --line: #e4e4e1;
+  --hot: #c81e1e;
 }}
 * {{ box-sizing: border-box; }}
 body {{
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 18px;
-  line-height: 1.5;
+  line-height: 1.55;
 }}
-.bar {{
-  background: #1c1915;
-  color: #f6f1e8;
-  padding: 14px 28px;
+.inner {{ width: min(1040px, calc(100% - 96px)); margin: 0 auto; }}
+.open {{
+  background: #0e0e0e;
+  color: #f5f5f2;
+  padding: 64px 0 48px;
 }}
-main {{
-  width: min(820px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 40px 0 72px;
+.brand {{
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.14em;
 }}
-.facts {{
-  margin: 0 0 16px;
-  color: var(--muted);
+.where {{
+  margin: 10px 0 0;
+  color: #bdbdb8;
+  font-size: 16px;
 }}
 h1 {{
-  margin: 0;
-  max-width: 16em;
-  font-size: 36px;
-  line-height: 1.3;
-  font-weight: 650;
+  margin: 48px 0 0;
+  max-width: 12em;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1.22;
 }}
-h1 em {{ font-style: normal; color: var(--hot); }}
-.metrics {{
+.hero {{
+  margin: 28px 0 0;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  line-height: 0.85;
+}}
+.hero span {{
+  font-size: 168px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--hot);
+}}
+.hero small {{
+  margin-left: 8px;
+  font-size: 32px;
+  color: #f5f5f2;
+}}
+.caption {{
+  margin: 18px 0 0;
+  max-width: 28em;
+  font-size: 20px;
+  color: #d9d9d4;
+}}
+.scoreline {{
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
-  margin: 28px 0 8px;
-  padding-bottom: 8px;
+  align-items: flex-end;
+  gap: 12px 36px;
+  margin: 48px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid #2a2a2a;
 }}
-.metrics b {{
-  font-size: 28px;
-  font-weight: 650;
-  letter-spacing: -0.03em;
+.scoreline b {{
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: 40px;
+  font-weight: 600;
 }}
-.metrics span {{ color: var(--muted); margin-left: 6px; }}
+.scoreline span, .scoreline p {{ margin: 0 0 6px; color: #bdbdb8; font-size: 16px; }}
+.bound {{
+  margin: 36px 0 0;
+  color: #8f8f8a;
+  font-size: 16px;
+}}
+main {{ padding: 8px 0 80px; }}
 article {{
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
 }}
+.num {{
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #9a9a96;
+}}
+article.hot .num {{ color: var(--hot); }}
 article h2 {{
   margin: 0;
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.4;
   font-weight: 650;
 }}
-article p {{ margin: 10px 0 0; }}
 .raw {{
-  color: var(--muted);
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  background: #efefec;
+  color: #3a3a3a;
   font-family: Consolas, "Sarasa Mono SC", monospace;
   font-size: 16px;
+  line-height: 1.45;
 }}
-.tag {{
-  margin: 0 0 6px;
-  color: var(--muted);
-  font-size: 16px;
+.raw span {{
+  display: inline-block;
+  margin-right: 12px;
+  color: #8a8a86;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }}
 .sec {{
-  margin: 36px 0 0;
-  font-size: 16px;
+  margin: 56px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.12em;
   font-weight: 650;
   color: var(--muted);
 }}
-ul {{ margin: 8px 0 0; padding-left: 1.2em; }}
-li {{ margin: 6px 0; }}
+.minor h2 {{ font-size: 22px; }}
+.totals {{ margin-top: 16px; }}
+.totals b {{
+  display: block;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: 40px;
+  font-weight: 600;
+}}
+.totals span, .totals p {{ margin: 6px 0 0; color: var(--muted); font-size: 16px; }}
+.checks {{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 40px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}}
+.checks li {{
+  margin: 0;
+  padding-left: 18px;
+  position: relative;
+  font-size: 17px;
+}}
+.checks li::before {{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 7px;
+  height: 1px;
+  background: var(--hot);
+}}
 footer {{
-  margin-top: 36px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  margin-top: 48px;
   color: var(--muted);
+  font-size: 16px;
+}}
+@media (max-width: 720px) {{
+  .inner {{ width: calc(100% - 40px); }}
+  h1 {{ font-size: 40px; }}
+  .hero span {{ font-size: 104px; }}
+  article {{ grid-template-columns: 48px 1fr; }}
+  .checks {{ grid-template-columns: 1fr; }}
 }}
 </style>
 </head>
 <body>
-<div class="bar">不报市场价，不承诺能省多少，不编造问题。</div>
+<header class="open">
+  <div class="inner">
+    <p class="brand">装修报价体检</p>
+    <p class="where">{esc(facts)}</p>
+    <h1>{headline}</h1>
+    {hero}
+    <div class="scoreline">
+      <div><b>{esc(summary.get("score", "—"))}</b><span>/100 {esc(summary.get("level", ""))}</span></div>
+      <p>必须问 {esc(counts.get("P0", 0))} · 待确认 {esc(counts.get("P1", 0))} · 可写清楚 {esc(counts.get("P2", 0))}</p>
+    </div>
+    <p class="bound">{esc(BOUNDARY)}</p>
+  </div>
+</header>
 <main>
-<p class="facts">{facts}</p>
-<h1>{sentence_html}</h1>
-<div class="metrics">
-  <div><b>{esc(summary.get("score", "—"))}</b><span>/100 {esc(summary.get("level", ""))}</span></div>
-  <div><b>{esc(counts.get("P0", 0))}</b><span>处必须问</span></div>
-  <div><b>{esc(counts.get("P1", 0))}</b><span>处待确认</span></div>
-  <div><b>{esc(counts.get("P2", 0))}</b><span>处可写清楚</span></div>
-</div>
-<section>
-{''.join(questions)}
-</section>
-{rest_html}
-{compare_html}
-<section>
-  <h2 class="sec">报价</h2>
-  <p>合计 {esc(money(meta.get("total")))} 元。施工明细 {esc(money(stats.get("line_items_total")))} 元，其他费用 {esc(money(stats.get("other_fees_total")))} 元。按当前报价测算。</p>
-</section>
-<section>
-  <h2 class="sec">签约前核对</h2>
-  <ul>{checks}</ul>
-</section>
-<footer>
-<p>{esc(disclaimer)} {esc(BOUNDARY)}</p>
-</footer>
+  <div class="inner">
+    {''.join(questions)}
+    {rest_html}
+    {compare_html}
+    <h2 class="sec">报价</h2>
+    <div class="totals">
+      <div><b>{esc(money(meta.get("total")))}</b><span>合计，元</span></div>
+      <p>施工明细 {esc(money(stats.get("line_items_total")))} 元 · 其他费用 {esc(money(stats.get("other_fees_total")))} 元</p>
+    </div>
+    <h2 class="sec">签约前核对</h2>
+    <ul class="checks">{checks}</ul>
+    <footer><p>{esc(disclaimer)}</p></footer>
+  </div>
 </main>
 </body>
 </html>

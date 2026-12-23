@@ -6,120 +6,204 @@
 <title>装修报价单避坑报告</title>
 <style>
 :root {
-  --bg: #f3efe6;
-  --ink: #1c1915;
-  --muted: #5e584e;
-  --line: #ddd4c6;
-  --hot: #8d2b24;
+  --ink: #111111;
+  --paper: #f6f6f4;
+  --muted: #5c5c5c;
+  --line: #e4e4e1;
+  --hot: #c81e1e;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 18px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
-.bar {
-  background: #1c1915;
-  color: #f6f1e8;
-  padding: 14px 28px;
+.inner { width: min(1040px, calc(100% - 96px)); margin: 0 auto; }
+.open {
+  background: #0e0e0e;
+  color: #f5f5f2;
+  padding: 64px 0 48px;
 }
-main {
-  width: min(820px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 40px 0 72px;
+.brand {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.14em;
 }
-.facts {
-  margin: 0 0 16px;
-  color: var(--muted);
+.where {
+  margin: 10px 0 0;
+  color: #bdbdb8;
+  font-size: 16px;
 }
 h1 {
-  margin: 0;
-  max-width: 16em;
-  font-size: 36px;
-  line-height: 1.3;
-  font-weight: 650;
+  margin: 48px 0 0;
+  max-width: 12em;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1.22;
 }
-h1 em { font-style: normal; color: var(--hot); }
-.metrics {
+.hero {
+  margin: 28px 0 0;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  line-height: 0.85;
+}
+.hero span {
+  font-size: 168px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--hot);
+}
+.hero small {
+  margin-left: 8px;
+  font-size: 32px;
+  color: #f5f5f2;
+}
+.caption {
+  margin: 18px 0 0;
+  max-width: 28em;
+  font-size: 20px;
+  color: #d9d9d4;
+}
+.scoreline {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
-  margin: 28px 0 8px;
-  padding-bottom: 8px;
+  align-items: flex-end;
+  gap: 12px 36px;
+  margin: 48px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid #2a2a2a;
 }
-.metrics b {
-  font-size: 28px;
-  font-weight: 650;
-  letter-spacing: -0.03em;
+.scoreline b {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: 40px;
+  font-weight: 600;
 }
-.metrics span { color: var(--muted); margin-left: 6px; }
+.scoreline span, .scoreline p { margin: 0 0 6px; color: #bdbdb8; font-size: 16px; }
+.bound {
+  margin: 36px 0 0;
+  color: #8f8f8a;
+  font-size: 16px;
+}
+main { padding: 8px 0 80px; }
 article {
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
 }
+.num {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #9a9a96;
+}
+article.hot .num { color: var(--hot); }
 article h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.4;
   font-weight: 650;
 }
-article p { margin: 10px 0 0; }
 .raw {
-  color: var(--muted);
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  background: #efefec;
+  color: #3a3a3a;
   font-family: Consolas, "Sarasa Mono SC", monospace;
   font-size: 16px;
+  line-height: 1.45;
 }
-.tag {
-  margin: 0 0 6px;
-  color: var(--muted);
-  font-size: 16px;
+.raw span {
+  display: inline-block;
+  margin-right: 12px;
+  color: #8a8a86;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .sec {
-  margin: 36px 0 0;
-  font-size: 16px;
+  margin: 56px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.12em;
   font-weight: 650;
   color: var(--muted);
 }
-ul { margin: 8px 0 0; padding-left: 1.2em; }
-li { margin: 6px 0; }
+.minor h2 { font-size: 22px; }
+.totals { margin-top: 16px; }
+.totals b {
+  display: block;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: 40px;
+  font-weight: 600;
+}
+.totals span, .totals p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 40px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.checks li {
+  margin: 0;
+  padding-left: 18px;
+  position: relative;
+  font-size: 17px;
+}
+.checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 7px;
+  height: 1px;
+  background: var(--hot);
+}
 footer {
-  margin-top: 36px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  margin-top: 48px;
   color: var(--muted);
+  font-size: 16px;
+}
+@media (max-width: 720px) {
+  .inner { width: calc(100% - 40px); }
+  h1 { font-size: 40px; }
+  .hero span { font-size: 104px; }
+  article { grid-template-columns: 48px 1fr; }
+  .checks { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
-<div class="bar">不报市场价，不承诺能省多少，不编造问题。</div>
+<header class="open">
+  <div class="inner">
+    <p class="brand">装修报价体检</p>
+    <p class="where">89㎡ · 半包 · 深圳 · 示例-89平半包报价单.csv</p>
+    <h1>这份报价有 3 处<br>签约前必须问清楚</h1>
+    <p class="hero"><span>200</span><small>元</small></p><p class="caption">墙面乳胶漆多算。这是按当前报价能算清的差额，开口项另算。</p>
+    <div class="scoreline">
+      <div><b>49</b><span>/100 高风险</span></div>
+      <p>必须问 3 · 待确认 0 · 可写清楚 3</p>
+    </div>
+    <p class="bound">不报市场价，不承诺能省多少，不编造问题。</p>
+  </div>
+</header>
 <main>
-<p class="facts">89㎡ · 半包 · 深圳 · 示例-89平半包报价单.csv</p>
-<h1>这份报价有 3 处签约前必须问清楚，最明显的是<em>墙面乳胶漆多算 200 元</em>。</h1>
-<div class="metrics">
-  <div><b>49</b><span>/100 高风险</span></div>
-  <div><b>3</b><span>处必须问</span></div>
-  <div><b>0</b><span>处待确认</span></div>
-  <div><b>3</b><span>处可写清楚</span></div>
-</div>
-<section>
-<article><h2>墙面乳胶漆：86×32 应为 2752，表上写成 2952，多了 200 元。先改这一行？</h2><p class="raw">7 | 墙面乳胶漆 | ㎡ | 86 | 32 | 2952 | 立邦</p><p>要求按数量×单价重新核算该行合价，并同步修正总价。</p></article><article><h2>水电改造写了「按实结算」。按什么计量，上限是多少？</h2><p class="raw">2 | 水电改造 | ㎡ | 89 | 98 | 8722 | 按实结算</p><p>要求改为固定单价或写明结算上限、计量规则和变更确认流程。</p></article><article><h2>客厅地砖铺贴写了「现场确定」。规格和单价现在能不能写死？</h2><p class="raw">4 | 客厅地砖铺贴 | ㎡ | 38 | 85 | 3230 | 规格现场确定</p><p>要求改为固定单价或写明结算上限、计量规则和变更确认流程。</p></article>
-</section>
-<section><h2 class="sec">其余这些写清楚就行</h2><article><p class="tag">P2</p><h2>墙面乳胶漆</h2><p>材料说明为「立邦」，但未包含可验证的品牌、型号或规格参数。</p><p class="raw">7 | 墙面乳胶漆 | ㎡ | 86 | 32 | 2952 | 立邦</p></article><article><p class="tag">P2</p><h2>石膏板吊顶</h2><p>材料说明为「含龙骨」，但未包含可验证的品牌、型号或规格参数。</p><p class="raw">8 | 石膏板吊顶 | ㎡ | 22 | 135 | 2970 | 含龙骨</p></article><article><p class="tag">P2</p><h2>未写明付款节点</h2><p>报价单中没有识别到明确的付款比例与节点。</p><p class="raw">未检索到付款比例</p></article></section>
-
-<section>
-  <h2 class="sec">报价</h2>
-  <p>合计 36,018.00 元。施工明细 32,018.00 元，其他费用 4,000.00 元。按当前报价测算。</p>
-</section>
-<section>
-  <h2 class="sec">签约前核对</h2>
-  <ul><li>每个项目都有名称、单位、数量、单价、合价，且合价 = 数量 × 单价</li><li>报价范围写清楚：哪些包含、哪些不含、哪些由业主自购</li><li>材料写清品牌、型号、规格、环保等级，并作为合同附件</li><li>工艺写清施工标准和验收标准，避免“优质”“高档”等模糊表述</li><li>增项规则：单价锁定、变更需业主书面确认、无确认不付款</li><li>付款节点按施工进度分配，竣工尾款不低于 5%–10%</li><li>工期、延期违约金、质保期限和售后响应写进合同</li><li>垃圾清运、成品保护、材料搬运、管理费、税金是否包含</li><li>保留报价单原件、聊天记录和现场照片，作为后续核量依据</li></ul>
-</section>
-<footer>
-<p>本报告基于用户提供的报价单文本做结构与条款审查，不构成造价鉴定或法律意见；工程量与现场实际情况请以实测为准。 不报市场价，不承诺能省多少，不编造问题。</p>
-</footer>
+  <div class="inner">
+    <article class="hot"><span class="num">01</span><div><h2>墙面乳胶漆：86×32 应为 2752，表上写成 2952，多了 200 元。先改这一行？</h2><p class="raw"><span>原文</span>7 | 墙面乳胶漆 | ㎡ | 86 | 32 | 2952 | 立邦</p></div></article><article class=""><span class="num">02</span><div><h2>水电改造写了「按实结算」。按什么计量，上限是多少？</h2><p class="raw"><span>原文</span>2 | 水电改造 | ㎡ | 89 | 98 | 8722 | 按实结算</p></div></article><article class=""><span class="num">03</span><div><h2>客厅地砖铺贴写了「现场确定」。规格和单价现在能不能写死？</h2><p class="raw"><span>原文</span>4 | 客厅地砖铺贴 | ㎡ | 38 | 85 | 3230 | 规格现场确定</p></div></article>
+    <section class="later"><h2 class="sec">另外写上</h2><article class="minor"><span class="num">P2</span><div><h2>石膏板吊顶</h2><p>材料说明为「含龙骨」，但未包含可验证的品牌、型号或规格参数。</p><p class="raw"><span>原文</span>8 | 石膏板吊顶 | ㎡ | 22 | 135 | 2970 | 含龙骨</p></div></article><article class="minor"><span class="num">P2</span><div><h2>未写明付款节点</h2><p>报价单中没有识别到明确的付款比例与节点。</p><p class="raw"><span>原文</span>未检索到付款比例</p></div></article></section>
+    
+    <h2 class="sec">报价</h2>
+    <div class="totals">
+      <div><b>36,018.00</b><span>合计，元</span></div>
+      <p>施工明细 32,018.00 元 · 其他费用 4,000.00 元</p>
+    </div>
+    <h2 class="sec">签约前核对</h2>
+    <ul class="checks"><li>每个项目都有名称、单位、数量、单价、合价，且合价 = 数量 × 单价</li><li>报价范围写清楚：哪些包含、哪些不含、哪些由业主自购</li><li>材料写清品牌、型号、规格、环保等级，并作为合同附件</li><li>工艺写清施工标准和验收标准，避免“优质”“高档”等模糊表述</li><li>增项规则：单价锁定、变更需业主书面确认、无确认不付款</li><li>付款节点按施工进度分配，竣工尾款不低于 5%–10%</li><li>工期、延期违约金、质保期限和售后响应写进合同</li><li>垃圾清运、成品保护、材料搬运、管理费、税金是否包含</li><li>保留报价单原件、聊天记录和现场照片，作为后续核量依据</li></ul>
+    <footer><p>本报告基于用户提供的报价单文本做结构与条款审查，不构成造价鉴定或法律意见；工程量与现场实际情况请以实测为准。</p></footer>
+  </div>
 </main>
 </body>
 </html>
