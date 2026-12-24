@@ -450,8 +450,9 @@ def render_html(quote: dict, audit: dict, compare: dict | None = None, title: st
         if finding in asked:
             continue
         raws = [item.get("raw") for item in finding.get("evidence", []) if item.get("raw")]
+        # Skip the repeated raw line, not the finding itself: the count at the top must match.
         if raws and raws[0] in seen_raw:
-            continue
+            raws = []
         raw_html = f"<p class=\"raw\"><span>原文</span>{esc(raws[0])}</p>" if raws else ""
         rest.append(
             "<article class=\"minor\">"
