@@ -517,11 +517,11 @@ body {{
   font-size: 18px;
   line-height: 1.55;
 }}
-.inner {{ width: min(1040px, calc(100% - 96px)); margin: 0 auto; }}
+.inner {{ width: min(420px, 100%); margin: 0 auto; padding: 0 20px; }}
 .open {{
   background: #0e0e0e;
   color: #f5f5f2;
-  padding: 64px 0 48px;
+  padding: 32px 0 24px;
 }}
 .brand {{
   margin: 0;
@@ -534,42 +534,39 @@ body {{
   font-size: 16px;
 }}
 h1 {{
-  margin: 48px 0 0;
-  max-width: 12em;
+  margin: 28px 0 0;
+  max-width: none;
   font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
-  font-size: 60px;
+  font-size: 32px;
   font-weight: 600;
-  line-height: 1.22;
+  line-height: 1.25;
 }}
 .hero {{
-  margin: 28px 0 0;
+  margin: 12px 0 0;
   font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
   line-height: 0.85;
 }}
 .hero span {{
-  font-size: 168px;
+  font-size: 88px;
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   color: var(--hot);
 }}
 .hero small {{
   margin-left: 8px;
-  font-size: 32px;
+  font-size: 22px;
   color: #f5f5f2;
 }}
 .caption {{
-  margin: 18px 0 0;
-  max-width: 28em;
-  font-size: 20px;
+  margin: 12px 0 0;
+  max-width: none;
+  font-size: 16px;
   color: #d9d9d4;
 }}
 .scoreline {{
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px 36px;
-  margin: 48px 0 0;
-  padding-top: 28px;
+  display: block;
+  margin: 24px 0 0;
+  padding-top: 16px;
   border-top: 1px solid #2a2a2a;
 }}
 .scoreline b {{
@@ -577,31 +574,31 @@ h1 {{
   font-size: 40px;
   font-weight: 600;
 }}
-.scoreline span, .scoreline p {{ margin: 0 0 6px; color: #bdbdb8; font-size: 16px; }}
+.scoreline span, .scoreline p {{ margin: 8px 0 0; color: #bdbdb8; font-size: 16px; }}
 .bound {{
-  margin: 36px 0 0;
-  color: #8f8f8a;
-  font-size: 16px;
+  margin: 20px 0 0;
+  color: #bdbdb8;
+  font-size: 15px;
 }}
-main {{ padding: 8px 0 80px; }}
+main {{ padding: 0 0 36px; }}
 article {{
   display: grid;
-  grid-template-columns: 84px 1fr;
-  gap: 12px;
-  padding: 32px 0;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }}
 .num {{
   font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
-  font-size: 28px;
+  font-size: 16px;
   line-height: 1.2;
-  color: #9a9a96;
+  color: #4a4a4a;
 }}
 article.hot .num {{ color: var(--hot); }}
 article h2 {{
   margin: 0;
-  font-size: 26px;
-  line-height: 1.4;
+  font-size: 18px;
+  line-height: 1.45;
   font-weight: 650;
 }}
 .raw {{
@@ -612,11 +609,12 @@ article h2 {{
   font-family: Consolas, "Sarasa Mono SC", monospace;
   font-size: 16px;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }}
 .raw span {{
-  display: inline-block;
-  margin-right: 12px;
-  color: #8a8a86;
+  display: block;
+  margin: 0 0 6px;
+  color: #5c5c5c;
   font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }}
 .sec {{
@@ -626,7 +624,7 @@ article h2 {{
   font-weight: 650;
   color: var(--muted);
 }}
-.minor h2 {{ font-size: 22px; }}
+.minor h2 {{ font-size: 18px; }}
 .totals {{ margin-top: 16px; }}
 .totals b {{
   display: block;
@@ -637,8 +635,8 @@ article h2 {{
 .totals span, .totals p {{ margin: 6px 0 0; color: var(--muted); font-size: 16px; }}
 .checks {{
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 40px;
+  grid-template-columns: 1fr;
+  gap: 12px;
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
@@ -658,17 +656,12 @@ article h2 {{
   height: 1px;
   background: var(--hot);
 }}
+.sec {{ margin-top: 28px; }}
+.totals b {{ font-size: 32px; }}
 footer {{
-  margin-top: 48px;
+  margin-top: 28px;
   color: var(--muted);
-  font-size: 16px;
-}}
-@media (max-width: 720px) {{
-  .inner {{ width: calc(100% - 40px); }}
-  h1 {{ font-size: 40px; }}
-  .hero span {{ font-size: 104px; }}
-  article {{ grid-template-columns: 48px 1fr; }}
-  .checks {{ grid-template-columns: 1fr; }}
+  font-size: 15px;
 }}
 </style>
 </head>

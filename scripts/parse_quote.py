@@ -126,17 +126,18 @@ def load_text(path: str) -> str:
 
 
 def detect_delimiter(text: str) -> str | None:
-    sample = "\n".join(line for line in text.splitlines() if line.strip())[:4000]
+    lines = [line for line in text.splitlines() if line.strip()]
+    sample = "\n".join(lines)[:4000]
     try:
         dialect = csv.Sniffer().sniff(sample, delimiters=",\t;")
         return dialect.delimiter
     except csv.Error:
         pass
-    first = next((line for line in text.splitlines() if line.strip()), "")
-    if first.count("\t") >= 2:
-        return "\t"
-    if first.count(",") >= 2:
-        return ","
+    # A title row can have no delimiter at all. Look for a delimiter that
+    # repeats across several lines instead of trusting the first line.
+    for delimiter in ("\t", ",", ";"):
+        if sum(1 for line in lines[:20] if line.count(delimiter) >= 2) >= 2:
+            return delimiter
     return None
 
 

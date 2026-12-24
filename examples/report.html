@@ -21,11 +21,11 @@ body {
   font-size: 18px;
   line-height: 1.55;
 }
-.inner { width: min(1040px, calc(100% - 96px)); margin: 0 auto; }
+.inner { width: min(420px, 100%); margin: 0 auto; padding: 0 20px; }
 .open {
   background: #0e0e0e;
   color: #f5f5f2;
-  padding: 64px 0 48px;
+  padding: 32px 0 24px;
 }
 .brand {
   margin: 0;
@@ -38,42 +38,39 @@ body {
   font-size: 16px;
 }
 h1 {
-  margin: 48px 0 0;
-  max-width: 12em;
+  margin: 28px 0 0;
+  max-width: none;
   font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
-  font-size: 60px;
+  font-size: 32px;
   font-weight: 600;
-  line-height: 1.22;
+  line-height: 1.25;
 }
 .hero {
-  margin: 28px 0 0;
+  margin: 12px 0 0;
   font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
   line-height: 0.85;
 }
 .hero span {
-  font-size: 168px;
+  font-size: 88px;
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   color: var(--hot);
 }
 .hero small {
   margin-left: 8px;
-  font-size: 32px;
+  font-size: 22px;
   color: #f5f5f2;
 }
 .caption {
-  margin: 18px 0 0;
-  max-width: 28em;
-  font-size: 20px;
+  margin: 12px 0 0;
+  max-width: none;
+  font-size: 16px;
   color: #d9d9d4;
 }
 .scoreline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px 36px;
-  margin: 48px 0 0;
-  padding-top: 28px;
+  display: block;
+  margin: 24px 0 0;
+  padding-top: 16px;
   border-top: 1px solid #2a2a2a;
 }
 .scoreline b {
@@ -81,31 +78,31 @@ h1 {
   font-size: 40px;
   font-weight: 600;
 }
-.scoreline span, .scoreline p { margin: 0 0 6px; color: #bdbdb8; font-size: 16px; }
+.scoreline span, .scoreline p { margin: 8px 0 0; color: #bdbdb8; font-size: 16px; }
 .bound {
-  margin: 36px 0 0;
-  color: #8f8f8a;
-  font-size: 16px;
+  margin: 20px 0 0;
+  color: #bdbdb8;
+  font-size: 15px;
 }
-main { padding: 8px 0 80px; }
+main { padding: 0 0 36px; }
 article {
   display: grid;
-  grid-template-columns: 84px 1fr;
-  gap: 12px;
-  padding: 32px 0;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
 .num {
   font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
-  font-size: 28px;
+  font-size: 16px;
   line-height: 1.2;
-  color: #9a9a96;
+  color: #4a4a4a;
 }
 article.hot .num { color: var(--hot); }
 article h2 {
   margin: 0;
-  font-size: 26px;
-  line-height: 1.4;
+  font-size: 18px;
+  line-height: 1.45;
   font-weight: 650;
 }
 .raw {
@@ -116,11 +113,12 @@ article h2 {
   font-family: Consolas, "Sarasa Mono SC", monospace;
   font-size: 16px;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .raw span {
-  display: inline-block;
-  margin-right: 12px;
-  color: #8a8a86;
+  display: block;
+  margin: 0 0 6px;
+  color: #5c5c5c;
   font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .sec {
@@ -130,7 +128,7 @@ article h2 {
   font-weight: 650;
   color: var(--muted);
 }
-.minor h2 { font-size: 22px; }
+.minor h2 { font-size: 18px; }
 .totals { margin-top: 16px; }
 .totals b {
   display: block;
@@ -141,8 +139,8 @@ article h2 {
 .totals span, .totals p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
 .checks {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 40px;
+  grid-template-columns: 1fr;
+  gap: 12px;
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
@@ -162,17 +160,12 @@ article h2 {
   height: 1px;
   background: var(--hot);
 }
+.sec { margin-top: 28px; }
+.totals b { font-size: 32px; }
 footer {
-  margin-top: 48px;
+  margin-top: 28px;
   color: var(--muted);
-  font-size: 16px;
-}
-@media (max-width: 720px) {
-  .inner { width: calc(100% - 40px); }
-  h1 { font-size: 40px; }
-  .hero span { font-size: 104px; }
-  article { grid-template-columns: 48px 1fr; }
-  .checks { grid-template-columns: 1fr; }
+  font-size: 15px;
 }
 </style>
 </head>
@@ -182,7 +175,7 @@ footer {
     <p class="brand">装修报价体检</p>
     <p class="where">89㎡ · 半包 · 深圳 · 示例-89平半包报价单.csv</p>
     <h1>这份报价有 3 处<br>签约前必须问清楚</h1>
-    <p class="hero"><span>200</span><small>元</small></p><p class="caption">墙面乳胶漆多算。这是按当前报价能算清的差额，开口项另算。</p>
+    <p class="hero"><span>2400</span><small>元</small></p><p class="caption">墙面乳胶漆多算。这是按当前报价能算清的差额，开口项另算。</p>
     <div class="scoreline">
       <div><b>49</b><span>/100 高风险</span></div>
       <p>必须问 3 · 待确认 0 · 可写清楚 3</p>
@@ -192,13 +185,13 @@ footer {
 </header>
 <main>
   <div class="inner">
-    <article class="hot"><span class="num">01</span><div><h2>墙面乳胶漆：86×32 应为 2752，表上写成 2952，多了 200 元。先改这一行？</h2><p class="raw"><span>原文</span>7 | 墙面乳胶漆 | ㎡ | 86 | 32 | 2952 | 立邦</p></div></article><article class=""><span class="num">02</span><div><h2>水电改造写了「按实结算」。按什么计量，上限是多少？</h2><p class="raw"><span>原文</span>2 | 水电改造 | ㎡ | 89 | 98 | 8722 | 按实结算</p></div></article><article class=""><span class="num">03</span><div><h2>客厅地砖铺贴写了「现场确定」。规格和单价现在能不能写死？</h2><p class="raw"><span>原文</span>4 | 客厅地砖铺贴 | ㎡ | 38 | 85 | 3230 | 规格现场确定</p></div></article>
-    <section class="later"><h2 class="sec">另外写上</h2><article class="minor"><span class="num">P2</span><div><h2>石膏板吊顶</h2><p>材料说明为「含龙骨」，但未包含可验证的品牌、型号或规格参数。</p><p class="raw"><span>原文</span>8 | 石膏板吊顶 | ㎡ | 22 | 135 | 2970 | 含龙骨</p></div></article><article class="minor"><span class="num">P2</span><div><h2>未写明付款节点</h2><p>报价单中没有识别到明确的付款比例与节点。</p><p class="raw"><span>原文</span>未检索到付款比例</p></div></article></section>
+    <article class="hot"><span class="num">01</span><div><h2>墙面乳胶漆：86×45 应为 3870，表上写成 6270，多了 2400 元。先改这一行？</h2><p class="raw"><span>原文</span>7 | 墙面乳胶漆 | ㎡ | 86 | 45 | 6270 | 立邦</p></div></article><article class=""><span class="num">02</span><div><h2>水电改造写了「按实结算」。按什么计量，上限是多少？</h2><p class="raw"><span>原文</span>2 | 水电改造 | ㎡ | 89 | 130 | 11570 | 按实结算</p></div></article><article class=""><span class="num">03</span><div><h2>客厅地砖铺贴写了「现场确定」。规格和单价现在能不能写死？</h2><p class="raw"><span>原文</span>4 | 客厅地砖铺贴 | ㎡ | 38 | 95 | 3610 | 规格现场确定</p></div></article>
+    <section class="later"><h2 class="sec">另外写上</h2><article class="minor"><span class="num">P2</span><div><h2>石膏板吊顶</h2><p>材料说明为「含龙骨」，但未包含可验证的品牌、型号或规格参数。</p><p class="raw"><span>原文</span>8 | 石膏板吊顶 | ㎡ | 22 | 160 | 3520 | 含龙骨</p></div></article><article class="minor"><span class="num">P2</span><div><h2>未写明付款节点</h2><p>报价单中没有识别到明确的付款比例与节点。</p><p class="raw"><span>原文</span>未检索到付款比例</p></div></article></section>
     
     <h2 class="sec">报价</h2>
     <div class="totals">
-      <div><b>36,018.00</b><span>合计，元</span></div>
-      <p>施工明细 32,018.00 元 · 其他费用 4,000.00 元</p>
+      <div><b>45,120.00</b><span>合计，元</span></div>
+      <p>施工明细 41,120.00 元 · 其他费用 4,000.00 元</p>
     </div>
     <h2 class="sec">签约前核对</h2>
     <ul class="checks"><li>每个项目都有名称、单位、数量、单价、合价，且合价 = 数量 × 单价</li><li>报价范围写清楚：哪些包含、哪些不含、哪些由业主自购</li><li>材料写清品牌、型号、规格、环保等级，并作为合同附件</li><li>工艺写清施工标准和验收标准，避免“优质”“高档”等模糊表述</li><li>增项规则：单价锁定、变更需业主书面确认、无确认不付款</li><li>付款节点按施工进度分配，竣工尾款不低于 5%–10%</li><li>工期、延期违约金、质保期限和售后响应写进合同</li><li>垃圾清运、成品保护、材料搬运、管理费、税金是否包含</li><li>保留报价单原件、聊天记录和现场照片，作为后续核量依据</li></ul>
